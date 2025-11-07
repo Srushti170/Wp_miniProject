@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Yoga & Wellness Hub</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <h1 class="brand">Yoga & Wellness Hub</h1>
+        <nav class="nav" aria-label="Primary">
+          <a href="#" data-tab="poses" class="active">Yoga Poses</a>
+          <a href="#" data-tab="bmi">BMI & Diet</a>
+          <a href="#" data-tab="meditation">Meditation</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Section 1: Yoga Poses Gallery -->
+      <section id="poses" class="section container tab-panel active" aria-labelledby="poses-title">
+        <h2 id="poses-title">Targeted Yoga Poses</h2>
+        <p class="section-subtitle">Explore poses by area; learn their meaning and importance.</p>
+
+        <div class="card tip-card" aria-live="polite">
+          <div class="tip-header">Daily Tip</div>
+          <p id="dailyTipText" class="tip-text"></p>
+        </div>
+
+        <div id="posesGrid" class="grid" role="list"></div>
+      </section>
+
+      <!-- Section 2: BMI Calculator & Diet Plan -->
+      <section id="bmi" class="section container tab-panel" aria-labelledby="bmi-title">
+        <h2 id="bmi-title">Know Your BMI</h2>
+        <p class="section-subtitle">Calculate BMI using your height, weight, and gender. Get a simple diet plan.</p>
+
+        <div class="card bmi-card">
+          <form id="bmiForm" class="bmi-form" novalidate>
+            <div class="field">
+              <label for="age">Age (years)</label>
+              <input id="age" name="age" type="number" inputmode="numeric" min="5" max="120" placeholder="25" required />
+            </div>
+            <div class="field">
+              <label for="height">Height (cm)</label>
+              <input id="height" name="height" type="number" inputmode="decimal" min="80" max="250" placeholder="170" required />
+            </div>
+            <div class="field">
+              <label for="weight">Weight (kg)</label>
+              <input id="weight" name="weight" type="number" inputmode="decimal" min="25" max="300" placeholder="65" required />
+            </div>
+            <div class="field">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender" required>
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+                <option value="other">Other / Prefer not to say</option>
+              </select>
+            </div>
+            <div class="actions">
+              <button type="submit" class="btn primary">Calculate BMI</button>
+              <button type="button" id="resetBmi" class="btn">Reset</button>
+            </div>
+          </form>
+
+          <div id="bmiResult" class="bmi-result hidden" aria-live="polite">
+            <div class="bmi-stats">
+              <div class="stat">
+                <span class="stat-label">BMI</span>
+                <span id="bmiValue" class="stat-value">-</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Category</span>
+                <span id="bmiCategory" class="stat-value">-</span>
+              </div>
+            </div>
+            <div class="diet-plan">
+              <h3>Your Basic Diet Plan</h3>
+              <p id="ageNote" class="age-note"></p>
+              <ul id="dietList"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Meditation / Breathing -->
+      <section id="meditation" class="section container tab-panel" aria-labelledby="meditation-title">
+        <h2 id="meditation-title">Meditation & Breathing</h2>
+        <p class="section-subtitle">Follow guided breathing patterns to calm the mind and body.</p>
+
+        <div class="card meditate-card">
+          <div class="controls">
+            <div class="field">
+              <label for="technique">Technique</label>
+              <select id="technique">
+                <option value="box">Box Breathing (4-4-4-4)</option>
+                <option value="478">4-7-8 Breathing</option>
+                <option value="mindful">Mindful Breathing (Equal)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="duration">Duration</label>
+              <select id="duration">
+                <option value="180">3 minutes</option>
+                <option value="300" selected>5 minutes</option>
+                <option value="600">10 minutes</option>
+              </select>
+            </div>
+            <div class="actions">
+              <button id="startMeditation" class="btn primary" type="button">Start</button>
+              <button id="pauseMeditation" class="btn" type="button">Pause</button>
+              <button id="resetMeditation" class="btn" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="breath-stage" id="breathStage" aria-live="polite">Ready</div>
+          <div class="breath-visual" aria-hidden="true">
+            <div class="orb" id="orb"></div>
+          </div>
+          <div class="timer" id="sessionTimer">05:00</div>
+          <p class="tip">Tip: Breathe through the nose, relax the shoulders, and keep a steady rhythm.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Made with care for your well-being. © <span id="year"></span></p>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js" defer></script>
+  </body>
+</html>
